@@ -1,16 +1,17 @@
-# Plain static site: no build step. Netlify serves the repo root as-is.
+# Plain static site. The build step only copies the page and its assets
+# into the "public" folder, which is where this Netlify project publishes from.
 [build]
-  publish = "."
-  command = "echo 'Static site: no build step'"
+  publish = "public"
+  command = "rm -rf public && mkdir -p public && cp -R index.html assets public/"
 
 [context.production]
-  command = "echo 'Static site: no build step'"
+  command = "rm -rf public && mkdir -p public && cp -R index.html assets public/"
 
 [context.deploy-preview]
-  command = "echo 'Static site: no build step'"
+  command = "rm -rf public && mkdir -p public && cp -R index.html assets public/"
 
 [context.branch-deploy]
-  command = "echo 'Static site: no build step'"
+  command = "rm -rf public && mkdir -p public && cp -R index.html assets public/"
 
 [[headers]]
   for = "/assets/*"

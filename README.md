@@ -10,4 +10,4 @@ A plain static site: one `index.html`, plus `assets/`. No Hugo, no build step.
 - **Photo:** replace `assets/avatar.jpg` (square, about 480×480).
 
 ## Deploy
-Netlify publishes the repo root as-is (see `netlify.toml`). Push to `main` and it goes live.
+Netlify copies `index.html` and `assets/` into `public/` and publishes that (see `netlify.toml`). Push to `main` and it goes live.
