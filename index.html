@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMI Research Lab · Oluwasegun Micheal Ibrahim, PhD</title>
+<meta name="description" content="Oluwasegun Micheal Ibrahim, PhD, is an Assistant Professor of Mathematics at Chicago State University and Lead of the OMI Research Lab. He develops mathematical models of disease and social contagion and the computational methods that solve them.">
+<meta property="og:title" content="OMI Research Lab · Oluwasegun Micheal Ibrahim, PhD">
+<meta property="og:description" content="Assistant Professor of Mathematics, Chicago State University. Mathematical models of things that spread.">
+<meta property="og:image" content="/assets/avatar.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#581828;      /* primary: deep bordeaux */
+  --forest-2:#6A2434;
+  --paper:#FAF9F6;       /* alabaster page */
+  --ink:#1E1A1C;         /* body text */
+  --muted:#5B5F6B;       /* slate */
+  --rule:#E3DEDA;
+  --gold:#B8860B;        /* accent: dark goldenrod (rules, borders, marks) */
+  --signal:#E0B040;      /* lighter goldenrod for text and buttons on bordeaux */
+  --mint:#EBD9DC;        /* light text on bordeaux */
+  --tint:#F3EEEB;        /* gallery band */
+  --serif:"Merriweather", Georgia, serif;
+  --sans:"Inter", system-ui, sans-serif;
+  --wrap:1120px;
+  --label:96px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--forest);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px;border-radius:2px}
+.nav :focus-visible,.hero :focus-visible,.contact :focus-visible,footer :focus-visible{outline-color:var(--signal)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--signal);color:var(--ink);padding:8px 14px;z-index:20;font-family:var(--sans)}
+.skip:focus{left:8px}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:10;background:var(--forest);color:#fff;border-bottom:4px solid var(--gold)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:24px}
+.nav .home{font:700 1.3rem/1 var(--serif);color:#fff;text-decoration:none;white-space:nowrap}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:22px;font:500 .875rem/1 var(--sans)}
+.nav ul a{color:rgba(255,255,255,.78);text-decoration:none}
+.nav ul a:hover,.nav ul a[aria-current]{color:#fff}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;font:500 .875rem var(--sans);padding:7px 12px;border-radius:4px;cursor:pointer}
+
+/* ---------- hero ---------- */
+.hero{background:var(--forest);color:#F5EEF0;padding:64px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:center}
+.hero h1{white-space:nowrap;font:700 1.75rem/1.2 var(--serif);letter-spacing:-.025em;margin:0 0 22px;color:#fff;font-variation-settings:"opsz" 72}
+.hero .role{font:500 1rem/1.45 var(--sans);color:var(--mint);margin:0 0 26px}
+.hero .lede{font-size:1.2rem;line-height:1.6;margin:0 0 32px;max-width:40ch;color:#F5EEF0}
+.links{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.links a{display:inline-flex;align-items:center;gap:8px;font:500 .875rem/1 var(--sans);color:#fff;text-decoration:none;padding:10px 14px;border:1px solid rgba(255,255,255,.45);border-radius:999px}
+.links a:hover{border-color:var(--signal);background:rgba(224,176,64,.1)}
+.links a.primary{background:var(--signal);border-color:var(--signal);color:var(--forest)}
+.links a.primary:hover{background:#EAC060}
+.links svg{width:16px;height:16px;fill:currentColor}
+
+.hero-photo{width:100%;height:auto;max-width:380px;object-position:50% 50%;justify-self:end;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;border:1px solid rgba(255,255,255,.14)}
+@media (max-width:600px){.hero h1{white-space:normal}}
+@media (max-width:960px){.hero-photo{justify-self:start;max-width:220px;order:-1}}
+/* ---------- sections ---------- */
+section.block{padding:88px 0;border-top:1px solid var(--rule)}
+section.block:first-of-type{border-top:0}
+.sec{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+.sec > h2{font:700 1.5rem/1.2 var(--serif);color:var(--forest);margin:0;letter-spacing:-.01em;position:sticky;top:92px;align-self:start}
+.prose{max-width:66ch}
+.prose p{margin:0 0 1.1em}
+.prose p:first-child{font-size:inherit;line-height:inherit}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;align-items:start}
+.portrait{width:200px;height:auto;aspect-ratio:1;border-radius:6px;object-fit:cover;display:block;filter:saturate(.92)}
+.facts{margin:0}
+.facts h3{font:600 .875rem/1.3 var(--sans);color:var(--muted);margin:0 0 8px}
+.facts ul{list-style:none;margin:0;padding:0;font-size:1.0625rem;line-height:1.45}
+.facts li{margin-bottom:8px}
+.facts li small{display:block;font:400 .875rem var(--sans);color:var(--muted)}
+
+/* research */
+.themes{list-style:none;margin:0;padding:0}
+.themes li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px;padding:26px 0;border-top:1px solid var(--rule)}
+.themes li:first-child{border-top:0;padding-top:0}
+.themes svg{width:48px;height:48px}
+.themes h3{font:700 1.15rem/1.35 var(--serif);margin:0 0 6px;color:var(--ink)}
+.themes p{margin:0;max-width:62ch;color:#3A3436}
+.themes .tag-link{font:500 .875rem var(--sans);margin-top:8px;display:inline-block}
+
+/* publications */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.filters button{font:500 .875rem/1 var(--sans);padding:9px 14px;border:1px solid #8E8589;background:#fff;color:var(--ink);border-radius:999px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
+.filters button:hover{border-color:var(--forest)}
+.pubs .year{display:grid;grid-template-columns:var(--label) minmax(0,1fr);gap:20px;border-top:1px solid var(--rule);padding:18px 0}
+.pubs .year > span{font:500 1.05rem var(--serif);color:var(--muted);padding-top:2px}
+.pubs ol{list-style:none;margin:0;padding:0}
+.pubs li{margin:0 0 18px;max-width:70ch}
+.pubs li:last-child{margin-bottom:0}
+.pubs .t{font:700 1.0625rem/1.45 var(--serif);color:var(--ink)}
+.pubs .a{font:400 .9375rem/1.45 var(--sans);color:var(--muted);margin-top:3px}
+.pubs .a b{color:var(--ink);font-weight:600}
+.pubs .v{font:italic 400 .9375rem var(--serif);color:#3A3436}
+.pubs .v a{font:500 .8125rem var(--sans);font-style:normal;margin-left:8px}
+.pubs .empty{font-family:var(--sans);color:var(--muted)}
+
+/* lab, talks, news */
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;max-width:820px}
+.people h3{font:600 .875rem/1.3 var(--sans);color:var(--muted);margin:0 0 6px}
+.people ul{list-style:none;margin:0;padding:0}
+.people li{padding:10px 0;border-top:1px solid var(--rule);font-size:1.125rem;line-height:1.35}
+.people li small{display:block;font:400 .8125rem var(--sans);color:var(--muted);margin-top:2px}
+.places li{display:flex;justify-content:space-between;gap:16px;font-size:1.0625rem}
+.places li span:last-child{font:500 .875rem/1.8 var(--sans);color:var(--muted);white-space:nowrap}
+.news small{display:block;font:400 .8125rem var(--sans);color:var(--muted);margin-top:3px}
+/* gallery */
+.gal-band{background:var(--tint)}
+.gal-filters{margin-bottom:22px}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;grid-auto-flow:dense;gap:12px;list-style:none;margin:0;padding:0}
+.gallery li.big{grid-column:span 2;grid-row:span 2}
+.gallery li.wide{grid-column:span 2}
+.gallery li.tall{grid-row:span 2}
+.gallery button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;height:100%;position:relative;border-radius:6px;overflow:hidden;background:var(--forest-2)}
+.gallery button:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gallery button:hover img{transform:scale(1.03)}
+.gallery .ph{position:absolute;inset:0 0 56px;display:grid;place-items:center;color:rgba(255,255,255,.35)}
+.gallery .ph svg{width:44px;height:44px}
+.gallery .cap{position:absolute;left:0;right:0;bottom:0;padding:20px 12px 10px;background:linear-gradient(transparent,rgba(40,10,18,.85));color:#fff;font:500 .875rem/1.35 var(--sans)}
+.gallery .cap span{display:block;font-weight:400;font-size:.8125rem;color:var(--mint)}
+.gal-note{font:400 .875rem var(--sans);color:var(--muted);margin:14px 0 0}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1000px,92vw)}
+dialog.lb::backdrop{background:rgba(30,8,14,.95)}
+dialog.lb figure{margin:0;color:#fff;position:relative}
+dialog.lb .frame{position:relative;width:min(1000px,92vw);height:min(78vh,667px);background:var(--forest-2);border-radius:6px;overflow:hidden;display:grid;place-items:center}
+dialog.lb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+dialog.lb figcaption{font:500 1rem var(--sans);margin-top:12px;display:flex;justify-content:space-between;gap:16px}
+dialog.lb figcaption span{color:var(--mint);font-weight:400}
+dialog.lb .x{position:absolute;top:12px;right:12px;z-index:2;background:rgba(30,8,14,.6);border:1px solid rgba(255,255,255,.4);color:#fff;font:500 .875rem var(--sans);padding:8px 14px;border-radius:4px;cursor:pointer}
+dialog.lb .nav-b{position:absolute;top:calc(min(78vh,667px)/2 - 24px);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:rgba(30,8,14,.6);color:#fff;font:400 2rem/1 var(--serif);cursor:pointer}
+dialog.lb .prev{left:12px}dialog.lb .next{right:12px}
+dialog.lb .nav-b:hover{background:rgba(30,8,14,.85)}
+@media (max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;grid-auto-flow:row}.gallery li,.gallery li.tall,.gallery li.big{grid-row:auto;grid-column:auto}.gallery li.wide,.gallery li.big{grid-column:span 2}.gallery button{display:flex;flex-direction:column;height:auto}.gallery img{flex:none;aspect-ratio:4/3;height:auto}.gallery li.wide img{aspect-ratio:16/10}.gallery li.big img{aspect-ratio:1}.gallery .cap{position:static;background:var(--forest);padding:8px 10px;font-size:.8125rem}.gallery .cap span{font-size:.75rem}}
+.talklist{list-style:none;margin:0;padding:0}
+.talklist li{display:grid;grid-template-columns:var(--label) minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--rule)}
+.talklist li:first-child{border-top:0;padding-top:0}
+.talklist li[hidden]{display:none}
+.talklist .d{font:500 .875rem/1.7 var(--sans);color:var(--muted);white-space:nowrap}
+.talklist .tt{display:block;font:700 1rem/1.45 var(--serif)}
+.talklist .tv{display:block;font:400 .9375rem/1.45 var(--sans);color:var(--muted);margin-top:2px}
+.people small a{color:var(--forest)}
+@media (max-width:760px){.service li{grid-template-columns:1fr;gap:12px}.talklist li{grid-template-columns:1fr;gap:2px}}
+.service{list-style:none;margin:0;padding:0}
+.service li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:22px;padding:22px 0;border-top:1px solid var(--rule)}
+.service li:first-child{border-top:0;padding-top:0}
+.service .logo{width:160px;height:72px;padding:8px;border-radius:6px;object-fit:contain;background:#fff;border:1px solid var(--rule)}
+.service h3{font:700 1.15rem/1.35 var(--serif);margin:0 0 4px}
+.service p{margin:0;font-size:1.0625rem}
+@media (max-width:760px){.service li{grid-template-columns:1fr;gap:12px}}
+.service .sv-note{font:400 .9375rem/1.5 var(--sans);color:var(--muted);margin-top:6px}
+.gal-more{margin-top:20px;font:600 .9375rem var(--sans);padding:12px 18px;border-radius:999px;border:1px solid var(--forest);background:var(--forest);color:#fff;cursor:pointer}
+.gal-more:hover{background:var(--forest-2)}
+/* teaching */
+.courses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.courses li{display:grid;grid-template-columns:var(--label) 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--rule)}
+.courses .code{font:600 .875rem/1.6 var(--sans);color:var(--forest)}
+.courses .name{font-size:1.125rem;line-height:1.35}
+.courses small{display:block;font:400 .8125rem var(--sans);color:var(--muted);margin-top:2px}
+.teach-note{max-width:62ch;margin:0 0 28px}
+
+/* recognition */
+.awards{list-style:none;margin:0;padding:0}
+.awards li{display:grid;grid-template-columns:var(--label) 1fr;gap:20px;padding:12px 0;border-top:1px solid var(--rule)}
+.awards .yr{font:500 .9375rem/1.6 var(--sans);color:var(--muted)}
+.awards li > span:last-child{font-size:1.125rem;line-height:1.4}
+
+/* contact */
+.contact{background:var(--forest);color:#F5EEF0;padding:88px 0}
+.contact .sec > h2{color:#fff}
+.contact dl{display:grid;grid-template-columns:120px 1fr;gap:12px 24px;margin:0 0 32px;font-size:1.0625rem}
+.contact dt{font:500 .875rem/1.9 var(--sans);color:var(--mint)}
+.contact dd{margin:0}
+.contact a{color:#fff}
+.contact p{max-width:58ch;font-size:1.15rem;line-height:1.55;margin:0 0 28px}
+footer .wrap::before{content:"";position:absolute;top:0;left:28px;right:28px;border-top:1px solid rgba(255,255,255,.15)}
+footer{background:var(--forest);color:rgba(255,255,255,.55);font:400 .8125rem var(--sans);padding:0 0 36px}
+footer .wrap{position:relative;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .sec{grid-template-columns:1fr;gap:24px}
+  .sec > h2{position:static}
+  .about-grid{grid-template-columns:1fr}
+  .portrait{width:140px;order:-1}
+}
+@media (max-width:960px){
+  .menu-btn{display:block}
+  .nav ul{display:none;position:absolute;top:60px;left:0;right:0;background:var(--forest);flex-direction:column;gap:0;padding:8px 28px 18px}
+  .nav ul.open{display:flex;border-bottom:4px solid var(--gold);box-shadow:0 12px 24px rgba(0,0,0,.25)}
+  .nav ul a{display:block;padding:12px 0;font-size:1rem}
+}
+@media (max-width:760px){
+  .facts,.courses,.people{grid-template-columns:1fr}
+  section.block{padding:64px 0}
+  .hero{padding:44px 0 56px}
+  .awards li,.courses li{grid-template-columns:1fr;gap:2px}
+  .pubs .year{grid-template-columns:1fr;gap:8px}
+  .contact dl{grid-template-columns:1fr;gap:2px}
+  .contact dd{margin-bottom:12px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="#top">OMI Research Lab</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="navlist">Menu</button>
+    <ul id="navlist">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#lab">Students</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#service">Service</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Oluwasegun Micheal Ibrahim, PhD</h1>
+      <p class="role">Lead, OMI Research Lab<br>Assistant Professor of Mathematics, Chicago State University</p>
+      <p class="lede">I develop and analyze data-driven differential equation models of things that spread, from infectious disease to human behavior. I also estimate their economic impact and build the computational methods that solve them.</p>
+      <ul class="links" aria-label="Profiles">
+        <li><a class="primary" href="mailto:oibrah21@csu.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4 7.3V17h16V7.3l-8 4.9ZM5.6 7 12 10.9 18.4 7H5.6Z"/></svg>Email me</a></li>
+        <li><a href="https://scholar.google.com/citations?user=4wXUpEwAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9.5l4 2.4V17c0 2.2 3.1 4 7 4s7-1.8 7-4v-5.1l2-1.2V16h2V9.5L12 3Zm0 2.3 7.3 4.2L12 13.7 4.7 9.5 12 5.3ZM7 13.1l5 2.9 5-2.9V17c0 .9-2 2-5 2s-5-1.1-5-2v-3.9Z"/></svg>Google Scholar</a></li>
+        <li><a href="https://github.com/michaelsegzy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>GitHub</a></li>
+      </ul>
+    </div>
+    <img class="hero-photo" src="assets/avatar.jpg" alt="Portrait of Oluwasegun Micheal Ibrahim" width="680" height="680">
+  </div>
+</header>
+
+<main id="main">
+
+<section class="block" id="about">
+  <div class="wrap sec">
+    <h2>About</h2>
+    <div class="about-grid">
+      <div class="prose">
+        <p>I am an applied mathematician in the Department of Computing, Information, Mathematical Sciences and Technology at Chicago State University, where I lead the OMI Research Lab.</p>
+        <p>My work turns questions from public health and society into mathematical models grounded in data. I then ask what those models say about prevention, policy and cost. I have modeled respiratory diseases and the impact of antivirals. I also treat crime as a socially infectious disease. Data science runs through all of this work. I analyze surveillance data, fit models to it and apply machine learning and AI methods such as sentiment analysis.</p>
+        <p>Before joining Chicago State, I was a Postdoctoral Fellow at the University of Texas at Austin with Professor Lauren Ancel Meyers. There, I worked with the CDC-funded epiENGAGE center and the Center for Pandemic Decision Science on outbreak and pandemic preparedness.</p>
+      </div>
+      <div class="facts">
+        <h3>Education and training</h3>
+        <ul>
+          <li>Postdoctoral Fellow<small>University of Texas at Austin</small></li>
+          <li>PhD, Applied Mathematics<small>University of Benin, Nigeria</small></li>
+          <li>MS, Mathematical Sciences<small>African Institute for Mathematical Sciences, Rwanda</small></li>
+          <li>MS, Industrial Mathematics<small>University of Benin, Nigeria</small></li>
+          <li>BS (Honors), Industrial Mathematics<small>Adekunle Ajasin University, Nigeria</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="research">
+  <div class="wrap sec">
+    <h2>Research</h2>
+    <ul class="themes">
+      <li>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 38 C12 38 14 8 22 8 S32 38 41 38" fill="none" stroke="#B8860B" stroke-width="3" stroke-linecap="round"/><line x1="3" y1="40" x2="41" y2="40" stroke="#581828" stroke-width="1.5"/></svg>
+        <div>
+          <h3>Infectious disease modeling</h3>
+          <p>Mechanistic models of influenza, COVID-19, RSV and other respiratory diseases that compare interventions such as vaccination, antiviral treatment and household prophylaxis. I also helped develop model augmentation methods that improve outbreak forecasts.</p>
+          <a class="tag-link" href="#publications" data-filter="disease">See papers on infectious disease</a>
+        </div>
+      </li>
+      <li>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="10" cy="12" r="4" fill="#581828"/><circle cx="32" cy="10" r="4" fill="#D9B98A"/><circle cx="22" cy="30" r="5" fill="#B8860B"/><circle cx="36" cy="34" r="3.5" fill="#D9B98A"/><path d="M10 12 22 30 32 10M22 30l14 4" stroke="#581828" stroke-width="1.5" fill="none"/></svg>
+        <div>
+          <h3>Social contagion modeling</h3>
+          <p>Crime and violence can spread through social contact much like an infection, so the tools of epidemiology can inform prevention. My models cover age-structured gang populations, gang rivalry, multiple delays in recruitment, juvenile delinquency and optimal intervention when resources are limited.</p>
+          <a class="tag-link" href="#publications" data-filter="crime">See papers on social contagion</a>
+        </div>
+      </li>
+      <li>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><g fill="#581828"><circle cx="6" cy="34" r="2.5"/><circle cx="14" cy="24" r="2.5"/><circle cx="22" cy="18" r="2.5"/><circle cx="30" cy="16" r="2.5"/><circle cx="38" cy="18" r="2.5"/></g><path d="M6 34 Q18 12 38 18" stroke="#B8860B" stroke-width="2.5" fill="none"/></svg>
+        <div>
+          <h3>Computational methods for modeling</h3>
+          <p>Numerical methods that make these models solvable and reliable: symmetric and hybrid linear multistep methods with minimal phase-lag, methods for second-order inverse problems, and spectral collocation for epidemic models such as sleeping sickness.</p>
+          <a class="tag-link" href="#publications" data-filter="numerical">See papers on computational methods</a>
+        </div>
+      </li>
+      <li>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 34 12 26l7 5 10-14 11 6" stroke="#581828" stroke-width="2.5" fill="none" stroke-linejoin="round"/><circle cx="29" cy="17" r="3.5" fill="#B8860B"/></svg>
+        <div>
+          <h3>AI, data analysis and economic modeling</h3>
+          <p>Cost-effectiveness and budget impact analysis of public health interventions, fitting models to surveillance data, AI-based sentiment analysis of community responses to pandemic policy, and asset pricing for commodity investments.</p>
+          <a class="tag-link" href="#publications" data-filter="data">See papers on AI, data and economics</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="lab">
+  <div class="wrap sec">
+    <h2>OMI Research Lab</h2>
+    <div>
+      <p class="teach-note">Students in the lab use mathematics to build and analyze models in the research areas above, and learn to compute with them in Python, R, MATLAB and Mathematica. <a href="mailto:oibrah21@csu.edu?subject=Joining%20the%20OMI%20Research%20Lab">Email me about joining the lab</a>.</p>
+      <div class="people">
+        <div>
+          <h3>Graduate/Research Students</h3>
+          <ul>
+            <li>Andrew Burley<small>Mathematics and Computational Intelligence</small></li>
+            <li>Dahveed Dennis<small>Mathematics and Computational Intelligence</small></li>
+            <li>Christopher Ibarra<small>Mathematics, Research Assistant through the Learning Assistance Center</small></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Undergraduate/Research Students</h3>
+          <ul>
+            <li>Muritala Bello<small>Computer Science</small></li>
+            <li>Yonathan Getachew<small>Computer Science, Mathematics minor</small></li>
+            <li>Lucas Lainez<small>Computer Science</small></li>
+            <li>Queanna Taylor<small>Biology</small></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="publications">
+  <div class="wrap sec">
+    <h2>Selected publications</h2>
+    <div>
+      <ul class="filters" aria-label="Filter publications by topic">
+        <li><button type="button" data-f="all" aria-pressed="true">All</button></li>
+        <li><button type="button" data-f="disease" aria-pressed="false">Infectious disease</button></li>
+        <li><button type="button" data-f="crime" aria-pressed="false">Social contagion</button></li>
+        <li><button type="button" data-f="numerical" aria-pressed="false">Computational methods</button></li>
+        <li><button type="button" data-f="data" aria-pressed="false">AI, data and economics</button></li>
+      </ul>
+      <div class="pubs" id="publist" aria-live="polite"></div>
+      <button type="button" class="gal-more" id="pubmore" aria-expanded="false">Show all publications</button>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="talks">
+  <div class="wrap sec">
+    <h2>Selected talks</h2>
+    <div>
+      <ol class="talklist" id="talklist">
+        <li><span class="d">Dec 2026</span><span><span class="tt">University of Texas at Austin</span></span></li>
+        <li><span class="d">Apr 2026</span><span><span class="tt">Chicago State University</span></span></li>
+        <li><span class="d">Mar 2026</span><span><span class="tt">University of Michigan-Flint</span></span></li>
+        <li><span class="d">Feb 2026</span><span><span class="tt">Lamar University</span></span></li>
+        <li><span class="d">Dec 2025</span><span><span class="tt">California State University, Long Beach</span></span></li>
+        <li class="extra" hidden><span class="d">May 2025</span><span><span class="tt">Speaker, AI for Career and Business</span><span class="tv">RCCG Cornerstone Church, Austin, Texas</span></span></li>
+        <li class="extra" hidden><span class="d">Apr 2025</span><span><span class="tt">Predicting measles cases in US counties</span><span class="tv">Meyers Lab, University of Texas at Austin</span></span></li>
+        <li class="extra" hidden><span class="d">Apr 2025</span><span><span class="tt">Progress report: Influenza postexposure prophylaxis in households, 2017–2018 and 2022–2023</span><span class="tv">epiENGAGE, University of Texas at Austin</span></span></li>
+        <li class="extra" hidden><span class="d">Nov 2024</span><span><span class="tt">Cost-effectiveness and budget impact of influenza antivirals</span><span class="tv">Center for Pandemic Decision Science, University of Texas at Austin</span></span></li>
+        <li class="extra" hidden><span class="d">Jul 2024</span><span><span class="tt">Mitigating US seasonal influenza in households using antivirals</span><span class="tv">Rollins School of Public Health, Emory University</span></span></li>
+        <li class="extra" hidden><span class="d">Apr 2024</span><span><span class="tt">Progress report: baloxavir and oseltamivir as household influenza prophylaxis in the US</span><span class="tv">Center for Pandemic Decision Science, University of Texas at Austin</span></span></li>
+        <li class="extra" hidden><span class="d">Mar 2024</span><span><span class="tt">Assessing antiviral prophylaxis to curb seasonal influenza in nursing homes</span><span class="tv">Center for Pandemic Decision Science, University of Texas at Austin</span></span></li>
+        <li class="extra" hidden><span class="d">2022–2024</span><span><span class="tt">Host, Next Einstein Initiative Scholarship Panel, first to third editions</span><span class="tv">Next Einstein Initiative</span></span></li>
+        <li class="extra" hidden><span class="d">Nov 2023</span><span><span class="tt">Modeling targeted layered containment of an influenza pandemic in the US</span><span class="tv">Center for Pandemic Decision Science, University of Texas at Austin</span></span></li>
+        <li class="extra" hidden><span class="d">May 2023</span><span><span class="tt">Modeling mitigation of influenza epidemics by baloxavir</span><span class="tv">Center for Pandemic Decision Science, University of Texas at Austin</span></span></li>
+        <li class="extra" hidden><span class="d">Jul 2022</span><span><span class="tt">Treating social behavior as a socially infectious disease</span><span class="tv">COVID-19 Modeling Consortium, University of Texas at Austin</span></span></li>
+        <li class="extra" hidden><span class="d">May 2022</span><span><span class="tt">Guest speaker, Global Alumni Meet-up</span><span class="tv">African Institute for Mathematical Sciences</span></span></li>
+        <li class="extra" hidden><span class="d">Jan 2022</span><span><span class="tt">Guest speaker, Year 2021 in Retrospect</span><span class="tv">National Television Authority, Nigeria</span></span></li>
+        <li class="extra" hidden><span class="d">Jul 2021</span><span><span class="tt">Optimal control model for criminal gang population dynamics</span><span class="tv">ICPAM School of Mathematical Modeling, University of Lagos, Nigeria</span></span></li>
+      </ol>
+      <button type="button" class="gal-more" id="talkmore" aria-expanded="false">Show all talks</button>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="news">
+  <div class="wrap sec">
+    <h2>In the news</h2>
+    <ul class="awards news">
+      <li><span class="yr">2026</span><span><a href="https://www.csu.edu/cimst/1105_2026_Argonne.htm">Visit to Argonne National Laboratory to explore advanced scientific research</a><small>CSU News</small></span></li>
+      <li><span class="yr">2025</span><span><a href="https://cns.utexas.edu/news/research/new-tool-healthcare-gives-better-outbreak-forecasts">A new tool for healthcare gives better outbreak forecasts</a><small>UT Austin News</small></span></li>
+      <li><span class="yr">2025</span><span><a href="https://scienmag.com/modeling-criminal-gangs-delays-persistence-and-instability/">Modeling criminal gangs: delays, persistence, and instability</a><small>Scienmag</small></span></li>
+      <li><span class="yr">2025</span><span><a href="https://mathematicallygiftedandblack.com/honorees/dr-oluwasegun-micheal-ibrahim/">Mathematician honorees spotlight</a><small>Mathematically Gifted &amp; Black</small></span></li>
+      <li><span class="yr">2024</span><span><a href="https://nationalmedals.org/expert/oluwasegun-ibrahim/">inSTEM mentor feature</a><small>National Science and Technology Medals Foundation</small></span></li>
+      <li><span class="yr">2023</span><span><a href="https://africabrief.substack.com/p/stem-expert-explores-potential-of">Unleashing the potential of applied maths: a conversation with a STEM expert</a><small>Business24 and AfricaBrief</small></span></li>
+      <li><span class="yr">2023</span><span><a href="https://www.facebook.com/photo.php?fbid=615915403871966">Key to the City of Austin presented to Professor Lauren Ancel Meyers for her team&rsquo;s pandemic work</a><small>Facebook</small></span></li>
+      <li><span class="yr">2021</span><span><a href="https://nexteinstein.org/?p=14572">AIMS Next Einstein Initiative: distinguished alumnus feature</a><small>Next Einstein Initiative</small></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="service">
+  <div class="wrap sec">
+    <h2>Service and volunteering</h2>
+    <ul class="service">
+      <li>
+        <img class="logo" src="assets/logos/math-alliance.png" alt="Math Alliance at the American Mathematical Society logo" width="160" height="51">
+        <div>
+          <h3>Faculty Mentor</h3>
+          <p><a href="https://www.ams.org/learning-careers/students/math-alliance/ma-about">Math Alliance at the American Mathematical Society</a></p>
+          <p class="sv-note">Mentoring undergraduate and graduate students through applications to doctoral programs in the mathematical sciences.</p>
+        </div>
+      </li>
+      <li>
+        <img class="logo" src="assets/logos/nstmf.png" alt="National Science and Technology Medals Foundation logo" width="160" height="64">
+        <div>
+          <h3>National Mentor, inSTEM</h3>
+          <p><a href="https://nationalmedals.org/">National Science and Technology Medals Foundation</a></p>
+          <p class="sv-note">Mentoring undergraduate and graduate students in science, technology, engineering and mathematics.</p>
+        </div>
+      </li>
+      <li>
+        <img class="logo" src="assets/logos/steam-city.png" alt="STEAM City Initiative logo" width="160" height="64">
+        <div>
+          <h3>Lead Mentor</h3>
+          <p><a href="https://steamcityinitiative.org/">STEAM City Initiative</a></p>
+          <p class="sv-note">Promoting science, technology, engineering, arts and mathematics education through career workshops, learning materials and scholarships for students.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="block gal-band" id="gallery">
+  <div class="wrap sec">
+    <h2>Gallery</h2>
+    <div>
+      <ul class="filters gal-filters" aria-label="Filter photos">
+        <li><button type="button" data-g="all" aria-pressed="true">All</button></li>
+        <li><button type="button" data-g="lab" aria-pressed="false">Students and teaching</button></li>
+        <li><button type="button" data-g="visit" aria-pressed="false">Campus and lab visits</button></li>
+        <li><button type="button" data-g="event" aria-pressed="false">Meetings and outreach</button></li>
+      </ul>
+      <ul class="gallery" id="gal"></ul>
+      <button type="button" class="gal-more" id="galmore" aria-expanded="false">Show all photos</button>
+    </div>
+  </div>
+</section>
+<dialog class="lb" id="lb" aria-label="Photo">
+  <figure><button class="x" type="button" id="lbx">Close</button>
+    <button class="nav-b prev" type="button" id="lbp" aria-label="Previous photo">‹</button>
+    <button class="nav-b next" type="button" id="lbn" aria-label="Next photo">›</button><div class="frame" id="lbf"></div><figcaption><b id="lbc"></b><span id="lby"></span></figcaption></figure>
+</dialog>
+
+<section class="block" id="teaching">
+  <div class="wrap sec">
+    <h2>Teaching</h2>
+    <div>
+      <p class="teach-note">If you are a student in one of my classes, email me or come by my office in Harold Washington Hall, Room 227.</p>
+      <ul class="courses">
+        <li><span class="code">MATH 1050</span><span class="name">Introduction to Data Engineering</span></li>
+        <li><span class="code">MATH 1400</span><span class="name">Basic Calculus</span></li>
+        <li><span class="code">MATH 1420</span><span class="name">Calculus II</span></li>
+        <li><span class="code">MATH 2430</span><span class="name">Calculus III</span></li>
+        <li><span class="code">MATH 2550</span><span class="name">Differential Equations</span></li>
+        <li><span class="code">MATH 2800</span><span class="name">Discrete Mathematics</span></li>
+        <li><span class="code">MATH 5550</span><span class="name">Advanced Numerical Methods</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap sec">
+    <h2>Contact</h2>
+    <div>
+      <p>I welcome messages from students seeking research projects and from potential collaborators in public health, social sciences, data science and applied mathematics.</p>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:oibrah21@csu.edu">oibrah21@csu.edu</a></dd>
+        <dt>Office</dt><dd>Harold Washington Hall, Room 227<br>Chicago State University<br>9501 S. King Drive, Chicago, IL 60628</dd>
+        <dt>Phone</dt><dd><a href="tel:+17739952144">(773) 995-2144</a></dd>
+      </dl>
+      <ul class="links" aria-label="Profiles">
+        <li><a class="primary" href="mailto:oibrah21@csu.edu">Email me</a></li>
+        <li><a href="https://scholar.google.com/citations?user=4wXUpEwAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="https://csu.edu/cimst/faculty/ibrahim.htm">CSU faculty page</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> OMI Research Lab</span></div></footer>
+
+<script>
+/* ===== Publications: edit this list to add new papers ===== */
+const ME = "O. M. Ibrahim";
+const PUBS = [
+  {y:2026, f:"numerical disease", t:"Advancing epidemiological modeling: spectral collocation for sleeping sickness", a:"O. M. Ibrahim, P. W. Lawrence", v:"Discover Applied Sciences 8(1): 97", url:"https://doi.org/10.1007/s42452-025-07992-1", pub:"Springer"},
+  {y:2025, f:"disease", t:"Improving outbreak forecasts through model augmentation", a:"G. C. Gibson, S. J. Fox, E. Javan, S. E. Ptak, O. M. Ibrahim, M. Lachmann, L. A. Meyers", v:"Proceedings of the National Academy of Sciences 122(43): e2508575122", url:"https://doi.org/10.1073/pnas.2508575122", pub:"PNAS"},
+  {y:2025, f:"crime", t:"Epidemiological modeling of criminal gangs with multidelays persistence and intervention instability", a:"O. M. Ibrahim, D. Okuonghae, M. N. O. Ikhile", v:"Discover Psychology 5: 146", url:"https://link.springer.com/article/10.1007/s44202-025-00478-6", pub:"Springer"},
+  {y:2024, f:"crime", t:"A mathematical model of criminal gang rivalry: understanding the dynamics and implications", a:"O. M. Ibrahim, D. Okuonghae, M. N. O. Ikhile", v:"Results in Control and Optimization: 100398", url:"https://www.sciencedirect.com/science/article/pii/S2666720724000286", pub:"Elsevier"},
+  {y:2024, f:"disease", t:"Modeling the mitigation of US seasonal influenza in households using antivirals for prophylaxis and treatment", a:"O. M. Ibrahim, Z. Du, L. A. Meyers", v:"Summer Institute in Statistics and Modeling in Infectious Diseases, Emory University", url:"https://doi.org/10.26153/tsw/59919", pub:"Texas ScholarWorks"},
+  {y:2023, f:"crime", t:"Optimal control model for criminal gang population in a limited-resource setting", a:"O. M. Ibrahim, D. Okuonghae, M. N. O. Ikhile", v:"International Journal of Dynamics and Control 11: 835–850", url:"https://doi.org/10.1007/s40435-022-00992-8", pub:"Springer"},
+  {y:2023, f:"crime", t:"A mathematical model of juvenile delinquency in New York State", a:"O. M. Ibrahim", v:"Mathematical Modeling Research (ed. K. Maki), Rochester Institute of Technology, 1–10", url:"https://scholarworks.rit.edu/article/2079", pub:"RIT Scholar Works"},
+  {y:2023, f:"data disease", t:"AI modeling: community sentiment analysis on pandemic policies", a:"E. E. Howard, X. Miao, Q. Mason, A. Samyono, E. Javan, C. Mullen, L. Fletcher, O. M. Ibrahim", v:"Texas Advanced Computing Center", url:"https://doi.org/10.26153/tsw/60089", pub:"Texas ScholarWorks"},
+  {y:2022, f:"crime", t:"Mathematical modeling of the population dynamics of age-structured criminal gangs with correctional intervention measures", a:"O. M. Ibrahim, D. Okuonghae, M. N. O. Ikhile", v:"Applied Mathematical Modelling 107: 39–71", url:"https://www.sciencedirect.com/science/article/pii/S0307904X22000713", pub:"Elsevier"},
+  {y:2020, f:"numerical", t:"Inverse hybrid linear multi-step methods for special second-order inverse problems", a:"O. M. Ibrahim, M. N. O. Ikhile", v:"International Journal of Applied and Computational Mathematics 6: 158", url:"https://doi.org/10.1007/s40819-020-00910-6", pub:"Springer"},
+  {y:2020, f:"numerical", t:"A generalized family of symmetric multistep methods with minimal phase-lag for initial value problems in ordinary differential equations", a:"O. M. Ibrahim, M. N. O. Ikhile", v:"Mediterranean Journal of Mathematics 17: 87", url:"https://doi.org/10.1007/s00009-020-01507-5", pub:"Springer"},
+  {y:2018, f:"data", t:"On the effect of capital asset pricing model on precious metals and crude oil investments", a:"O. M. Ibrahim, D. Jayeola", v:"Control Science and Engineering 2(2): 66–70", url:""},
+];
+
+const list = document.getElementById('publist');
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+let pubAll=false, pubF='all'; const PUB_N=5; const pubmore=document.getElementById('pubmore');
+function renderPubs(filter){
+  pubF=filter;
+  const all = PUBS.filter(p => filter==="all" || p.f.split(" ").includes(filter));
+  const items = pubAll ? all : all.slice(0,PUB_N);
+  pubmore.hidden = all.length<=PUB_N;
+  if(!items.length){list.innerHTML='<p class="empty">No papers in this topic yet. Choose All to see every paper.</p>';return}
+  const years=[...new Set(items.map(p=>p.y))];
+  list.innerHTML = years.map(y=>`<div class="year"><span>${y}</span><ol>${
+    items.filter(p=>p.y===y).map(p=>`<li><div class="t">${esc(p.t)}</div><div class="a">${esc(p.a).replace(ME,'<b>'+ME+'</b>')}</div><div class="v">${esc(p.v)}${p.url?`<a href="${p.url}">${p.pub?'View at '+esc(p.pub):'Read the paper'}</a>`:''}</div></li>`).join('')
+  }</ol></div>`).join('');
+}
+function setFilter(f){
+  document.querySelectorAll('.filters button[data-f]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.f===f));
+  renderPubs(f);
+}
+document.querySelectorAll('.filters button[data-f]').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.f)));
+pubmore.addEventListener('click',()=>{pubAll=!pubAll;pubmore.textContent=pubAll?'Show fewer publications':'Show all publications';pubmore.setAttribute('aria-expanded',pubAll);renderPubs(pubF);if(!pubAll)document.getElementById('publications').scrollIntoView();});
+document.querySelectorAll('[data-filter]').forEach(a=>a.addEventListener('click',()=>setFilter(a.dataset.filter)));
+renderPubs("all");
+
+/* ===== Gallery: add photos to assets/gallery/ and list them here =====
+   size: "big" (2x2), "wide" (2x1), "tall" (1x2) or "" (1x1). pos sets the crop focus. */
+const GALLERY = [
+  {n:17, c:"Data Engineering class after project presentations", y:"Chicago State University", g:"lab", size:"wide", pos:"50% 15%"},
+  {n:3,  c:"Visit to Chicago State University", y:"Chicago, Illinois", g:"visit", size:"wide", pos:"30% 38%"},
+  {n:18, c:"Working through epidemic data with a research assistant", y:"Chicago State University", g:"lab", size:"wide", pos:"50% 20%"},
+  {n:2,  c:"Visit to Argonne National Laboratory", y:"Lemont, Illinois", g:"visit", size:"big", pos:"50% 60%"},
+  {n:1,  c:"Visit to the University of Illinois Chicago", y:"Chicago, Illinois", g:"visit", size:"big", pos:"45% 50%"},
+  {n:24, c:"Guest lecture for an infectious disease modeling class", y:"University of Texas at Austin", g:"lab", size:"wide", pos:"50% 62%"},
+  {n:21, c:"Group photo with the Meyers Lab", y:"University of Texas at Austin", g:"event", size:"wide", pos:"50% 75%"},
+  {n:22, c:"Key to the City of Austin presented to team lead Professor Lauren Ancel Meyers", y:"Office of the Mayor, Austin, Texas", g:"event", size:"wide", pos:"50% 25%"},
+  {n:26, c:"Teaching mathematical epidemiology", y:"University of Texas at Austin", g:"lab", size:"wide", pos:"50% 40%"},
+  {n:25, c:"Christmas outreach", y:"Austin, Texas", g:"event", size:"wide"},
+  {n:23, c:"Student fellowship", y:"Austin, Texas", g:"event", size:"wide", pos:"50% 50%"},
+  {n:29, c:"Visit to the Department of Integrative Biology, University of Texas at Austin", y:"Austin, Texas", g:"visit", size:"wide", pos:"50% 60%"},
+  {n:8,  c:"Guest expert in a visual art class", y:"University of Texas at Austin", g:"lab", size:"wide", pos:"50% 62%"},
+  {n:28, c:"Visit to Florida State University", y:"Tallahassee, Florida", g:"visit", size:"wide", pos:"50% 78%"},
+  {n:10, c:"Visit to the Centers for Disease Control and Prevention", y:"Atlanta, Georgia", g:"visit", size:"tall", pos:"50% 40%"},
+  {n:7,  c:"With students at the Capital of Texas Undergraduate Research Conference", y:"Austin, Texas", g:"lab", size:"", pos:"50% 45%"},
+  {n:20, c:"epiENGAGE All-Site Meeting", y:"Austin, Texas", g:"event", size:"wide", pos:"50% 50%"},
+  {n:9,  c:"Visit to Mercer University", y:"Macon, Georgia", g:"visit", size:"tall", pos:"50% 30%"},
+  {n:6,  c:"Visit to the Rollins School of Public Health, Emory University", y:"Atlanta, Georgia", g:"visit", size:"tall", pos:"100% 40%"},
+  {n:19, c:"Visit to the University of Texas Rio Grande Valley", y:"Edinburg, Texas", g:"visit", size:"wide", pos:"70% 50%"},
+  {n:16, c:"Visit to the University of Alabama at Birmingham", y:"Birmingham, Alabama", g:"visit", size:"tall", pos:"50% 45%"},
+  {n:12, c:"Visit to the University of Rochester", y:"Rochester, New York", g:"visit", size:"big", pos:"50% 30%"},
+  {n:13, c:"Visit to the University of Alabama", y:"Tuscaloosa, Alabama", g:"visit", size:"", pos:"50% 45%"},
+  {n:15, c:"Visit to the Austin Public Library digital makerspace", y:"Austin, Texas", g:"event", size:""},
+  {n:30, c:"STEAM City Initiative outreach to a high school in Nigeria", y:"Nigeria", g:"event", size:"wide", pos:"50% 50%"},
+  {n:4,  c:"With Professor Neil Turok", y:"University of Edinburgh", g:"visit", size:"", pos:"50% 25%"},
+  {n:5,  c:"With Professor Lauren Ancel Meyers", y:"University of Texas at Austin", g:"visit", size:"", pos:"50% 40%"},
+  {n:11, c:"With Professor Nathan Cahill", y:"Rochester Institute of Technology", g:"visit", size:"", pos:"50% 30%"},
+];
+const gal=document.getElementById('gal'), lb=document.getElementById('lb');
+let galAll=false; const GAL_N=12;
+function renderGal(f){
+  let shown=0;
+  gal.innerHTML=GALLERY.map((p,i)=>(f==='all'||p.g===f)&&(galAll||f!=='all'||shown++<GAL_N)?`<li class="${p.size}"><button type="button" data-i="${i}" aria-label="Open photo: ${esc(p.c)}"><img src="assets/gallery/${String(p.n).padStart(2,'0')}-t.jpg" alt="${esc(p.c)}" loading="lazy"${p.pos?` style="object-position:${p.pos}"`:''}><span class="cap">${esc(p.c)}${p.y?`<span>${esc(p.y)}</span>`:''}</span></button></li>`:'').join('');
+}
+let cur=0, curF='all';
+function showLb(i){const vis=GALLERY.map((p,j)=>j).filter(j=>curF==='all'||GALLERY[j].g===curF);
+  const k=(vis.indexOf(i)+vis.length)%vis.length; cur=vis[k]; const p=GALLERY[cur];
+  document.getElementById('lbf').innerHTML=`<img src="assets/gallery/${String(p.n).padStart(2,'0')}.jpg" alt="${esc(p.c)}">`;
+  document.getElementById('lbc').textContent=p.c;document.getElementById('lby').textContent=p.y;if(!lb.open)lb.showModal();}
+function step(d){const vis=GALLERY.map((p,j)=>j).filter(j=>curF==='all'||GALLERY[j].g===curF);showLb(vis[(vis.indexOf(cur)+d+vis.length)%vis.length]);}
+gal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showLb(+b.dataset.i);});
+document.getElementById('lbp').addEventListener('click',()=>step(-1));
+document.getElementById('lbn').addEventListener('click',()=>step(1));
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));curF=b.dataset.g;galmore.hidden=curF!=='all';renderGal(b.dataset.g)}));
+renderGal('all');
+const galmore=document.getElementById('galmore');
+galmore.addEventListener('click',()=>{galAll=!galAll;galmore.textContent=galAll?'Show fewer photos':'Show all photos';galmore.setAttribute('aria-expanded',galAll);renderGal(curF);if(!galAll)document.getElementById('gallery').scrollIntoView();});
+
+document.getElementById('talkmore').addEventListener('click',e=>{const b=e.currentTarget;const open=b.getAttribute('aria-expanded')!=='true';document.querySelectorAll('#talklist .extra').forEach(li=>li.hidden=!open);b.setAttribute('aria-expanded',open);b.textContent=open?'Show fewer talks':'Show all talks';if(!open)document.getElementById('talks').scrollIntoView();});
+
+/* nav */
+const btn=document.querySelector('.menu-btn'), nl=document.getElementById('navlist');
+btn.addEventListener('click',()=>{const o=nl.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Close':'Menu'});
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nl.classList.remove('open');btn.setAttribute('aria-expanded',false);btn.textContent='Menu'}));
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
