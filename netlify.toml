@@ -1,21 +1,19 @@
+# Plain static site. The build step only copies the page and its assets
+# into the "public" folder, which is where this Netlify project publishes from.
 [build]
-  command = "hugo --gc --minify -b $URL"
   publish = "public"
+  command = "rm -rf public && mkdir -p public && cp -R index.html assets public/"
 
-[build.environment]
-  HUGO_VERSION = "0.119.0"
-  HUGO_ENABLEGITINFO = "true"
-
-[context.production.environment]
-  HUGO_ENV = "production"
+[context.production]
+  command = "rm -rf public && mkdir -p public && cp -R index.html assets public/"
 
 [context.deploy-preview]
-  command = "hugo --gc --minify --buildFuture -b $DEPLOY_PRIME_URL"
+  command = "rm -rf public && mkdir -p public && cp -R index.html assets public/"
 
 [context.branch-deploy]
-  command = "hugo --gc --minify -b $DEPLOY_PRIME_URL"
+  command = "rm -rf public && mkdir -p public && cp -R index.html assets public/"
 
-[[plugins]]
-  package = "netlify-plugin-hugo-cache-resources"
-  [plugins.inputs]
-    debug = true
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
