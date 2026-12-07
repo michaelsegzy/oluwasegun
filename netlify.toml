@@ -1,7 +1,16 @@
 # Plain static site: no build step. Netlify serves the repo root as-is.
 [build]
   publish = "."
-  command = ""
+  command = "echo 'Static site: no build step'"
+
+[context.production]
+  command = "echo 'Static site: no build step'"
+
+[context.deploy-preview]
+  command = "echo 'Static site: no build step'"
+
+[context.branch-deploy]
+  command = "echo 'Static site: no build step'"
 
 [[headers]]
   for = "/assets/*"
